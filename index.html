@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un regalito</title>
+    <style>
+        body { margin: 0; padding: 0; display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #1a1a1a; font-family: sans-serif; overflow: hidden; color: white; }
+        h1 { font-size: 2rem; text-align: center; pointer-events: none; }
+        .corazon { position: absolute; color: #ff4d4d; font-size: 1.5rem; pointer-events: none; animation: flotar 2s linear forwards; }
+        @keyframes flotar {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-200px) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <h1>Toca la pantalla... ❤️<br><br><span style="font-size: 1.2rem; color: #aaa;">(Y mira lo que pasa)</span></h1>
+
+    <script>
+        document.addEventListener('click', function(e) {
+            crearCorazon(e.clientX, e.clientY);
+        });
+        document.addEventListener('touchstart', function(e) {
+            crearCorazon(e.touches[0].clientX, e.touches[0].clientY);
+        });
+
+        function crearCorazon(x, y) {
+            const corazon = document.createElement('div');
+            corazon.classList.add('corazon');
+            corazon.innerHTML = '❤️';
+            corazon.style.left = x + 'px';
+            corazon.style.top = y + 'px';
+            document.body.appendChild(corazon);
+            setTimeout(() => { corazon.remove(); }, 2000);
+        }
+    </script>
+</body>
+</html>
